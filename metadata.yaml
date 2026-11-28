@@ -1,0 +1,6 @@
+name: astrbot_plugin_hanime1_watch
+display_name: Hanime1 作者更新提醒
+desc: 每天定时检查指定 Hanime1 作者是否发布新作品，按自定义 {} 格式推送到指定会话。无 WebUI，作者名单 / 通知会话 / 通知格式全部用 /hanime 指令管理，支持预载入基线。
+version: v1.0.0
+author: Leaked翼龙
+repo: ""

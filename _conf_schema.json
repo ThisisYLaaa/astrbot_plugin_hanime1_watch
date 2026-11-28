@@ -1,0 +1,164 @@
+{
+  "enable": {
+    "description": "自动检查总开关",
+    "type": "bool",
+    "hint": "关掉后定时任务不再触发，手动 /hanime 检查 仍然可用。",
+    "default": true
+  },
+  "target_sessions": {
+    "description": "默认通知会话（UMO）",
+    "type": "list",
+    "hint": "填 UMO，形如 aiocqhttp:GroupMessage:123456 或 aiocqhttp:FriendMessage:123456。与 /hanime 通知到 绑定的是【合并】关系：两边的都发。留空则只发指令绑定的会话。",
+    "default": []
+  },
+  "authors": {
+    "description": "作者名单",
+    "type": "list",
+    "hint": "在这里加/删作者，保存后重载插件生效（名字里可以有空格）。这一项非空时以它为准，并会同步写回 plugin_data 的 authors.json；也可以继续用 /hanime 添加|删除。",
+    "default": []
+  },
+  "schedule_time": {
+    "description": "每天检查时刻",
+    "type": "string",
+    "hint": "24 小时制 HH:MM。默认 22:00。",
+    "default": "22:00"
+  },
+  "timezone_offset": {
+    "description": "时区偏移（小时）",
+    "type": "float",
+    "hint": "决定「22:00」按哪个时区算。东八区填 8，UTC 填 0。",
+    "default": 8.0,
+    "min": -12,
+    "max": 14
+  },
+  "proxy": {
+    "description": "HTTP 代理",
+    "type": "string",
+    "hint": "本机直连 hanime1.me 会超时，必须走 Clash 代理（默认 127.0.0.1:7890）。留空表示直连。",
+    "default": "http://127.0.0.1:7890"
+  },
+  "fallback_direct": {
+    "description": "代理不通时回退直连",
+    "type": "bool",
+    "hint": "代理连接失败时本轮改用直连再试一次。",
+    "default": true
+  },
+  "user_agent": {
+    "description": "请求 User-Agent",
+    "type": "string",
+    "hint": "留空用内置的 Chrome UA。",
+    "default": ""
+  },
+  "request_timeout": {
+    "description": "单次请求超时（秒）",
+    "type": "float",
+    "hint": "网络慢可以调大，默认 20。",
+    "default": 20.0,
+    "min": 5,
+    "max": 120
+  },
+  "request_interval_ms": {
+    "description": "请求间隔（毫秒）",
+    "type": "int",
+    "hint": "每次请求前的等待，防止把站点惹毛。默认 800。",
+    "default": 800,
+    "min": 0,
+    "max": 10000
+  },
+  "retry_times": {
+    "description": "失败重试次数",
+    "type": "int",
+    "hint": "单个页面请求失败后的重试次数（指数退避）。",
+    "default": 2,
+    "min": 0,
+    "max": 5
+  },
+  "check_max_pages": {
+    "description": "日常检查最多翻几页",
+    "type": "int",
+    "hint": "按「最新上市」排序，第 1 页全是老作品就停止；默认 3 页足够覆盖漏跑几天的情况。",
+    "default": 3,
+    "min": 1,
+    "max": 20
+  },
+  "preload_max_pages": {
+    "description": "预载入最多翻几页",
+    "type": "int",
+    "hint": "预载入要把作者的历史作品尽量录全，默认 10 页（每页最多约 58 条）。",
+    "default": 10,
+    "min": 1,
+    "max": 40
+  },
+  "detail_fetch": {
+    "description": "抓详情页补精确日期",
+    "type": "bool",
+    "hint": "只有确认是新作品时才抓 /watch 页面，补全上架日期与标签。关掉则日期用搜索页的相对时间估算（带 ~）。",
+    "default": true
+  },
+  "detail_max_items": {
+    "description": "单轮补详情页上限",
+    "type": "int",
+    "hint": "一轮里最多为多少条新作品抓详情页，防止一次补跑几十条时请求过多。",
+    "default": 20,
+    "min": 0,
+    "max": 100
+  },
+  "notification_format": {
+    "description": "通知格式（每条作品渲染一次）",
+    "type": "text",
+    "hint": "用 {作者} {标题} {时长} {日期} {播放量} {链接} 等占位符；完整键表见 /hanime 格式。",
+    "default": "🎬 {作者} 更新了\n📌 {标题}\n⏱ {时长}　📅 {日期}　👁 {播放量}\n🔗 {链接}"
+  },
+  "batch_header": {
+    "description": "整批消息的开头",
+    "type": "string",
+    "hint": "可用 {今日} {更新数} {作者数} {当前时间}；留空则不发送开头。",
+    "default": "📺 Hanime1 作者更新 · {今日}（{更新数} 部 / {作者数} 位作者）"
+  },
+  "batch_footer": {
+    "description": "整批消息的结尾",
+    "type": "string",
+    "hint": "可用 {今日} {更新数} {作者数} {当前时间}；留空则不发送结尾。",
+    "default": ""
+  },
+  "item_separator": {
+    "description": "多条作品之间的分隔",
+    "type": "string",
+    "hint": "默认空一行；写成 \\n 表示换行。",
+    "default": "\n\n"
+  },
+  "max_items_per_message": {
+    "description": "单条消息最多几部作品",
+    "type": "int",
+    "hint": "超过就分多条发送，避免被平台截断。",
+    "default": 8,
+    "min": 1,
+    "max": 50
+  },
+  "max_items_per_run": {
+    "description": "单轮最多推送几条",
+    "type": "int",
+    "hint": "一次补跑发现太多时只推送最新的 N 条，其余仍然记录。",
+    "default": 20,
+    "min": 1,
+    "max": 200
+  },
+  "notify_empty": {
+    "description": "没有更新也发一条",
+    "type": "bool",
+    "hint": "开启后每次检查都会发一条「今天没有新作品」。",
+    "default": false
+  },
+  "catch_up": {
+    "description": "重启后补跑当天漏掉的检查",
+    "type": "bool",
+    "hint": "如果今天该跑的点已经过了、而今天还没跑过，启动 90 秒后补一次。",
+    "default": true
+  },
+  "send_error_alert": {
+    "description": "全部失败时告警",
+    "type": "bool",
+    "hint": "整轮所有作者都抓取失败时，往通知会话发一条失败提醒。",
+    "default": true
+  }
+}
