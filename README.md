@@ -1,4 +1,4 @@
-# Hanime1 作者更新提醒（astrbot_plugin_hanime1_watch）
+﻿# Hanime1 作者更新提醒（astrbot_plugin_hanime1_watch）
 
 每天定点检查一批 Hanime1 作者有没有发新作品，有新作品就按你自定义的格式推到指定 QQ 群/私聊。
 **没有 WebUI**，作者名单、通知会话、通知格式全部用 `/hanime` 指令管理。
@@ -52,7 +52,8 @@
 | `/hanime 添加 <作者名>` | 多个用 `,` `，` `、` 分隔；作者名里可以有空格 |
 | `/hanime 删除 <作者名>` | 同时清掉该作者已录入的作品 |
 | `/hanime 通知到` | 把**当前会话**设为通知目标 |
-| `/hanime 通知到 <UMO>` | 指定会话，如 `aiocqhttp:GroupMessage:123456` || `/hanime 取消通知 [UMO]` | 移除通知目标 |
+| `/hanime 通知到 <UMO>` | 指定会话，如 `aiocqhttp:GroupMessage:123456` |
+| `/hanime 取消通知 [UMO]` | 移除通知目标（不带参数=移除当前会话） |
 | `/hanime 格式 <模板>` | 改通知格式，换行写 `\n` |
 | `/hanime 格式 重置` | 恢复默认格式 |
 | `/hanime 检查 [作者]` | 立刻检查一次（会推送） |
@@ -105,7 +106,7 @@
 | --- | --- | --- |
 | `enable` | true | 自动检查总开关（关掉后手动 `/hanime 检查` 仍可用） |
 | `target_sessions` | `[]` | **默认通知会话**（UMO 列表）。和 `/hanime 通知到` 是合并关系，两边都发；留空则只发指令绑定的 |
-| `authors` | 当前 16 位（首次加载后自动回填） | **作者名单**，面板里直接加/删。非空时以它为准并同步写回 `authors.json`；`/hanime 添加|删除` 是即时的，也会同步改这一项 |
+| `authors` | 空 | **作者名单**，面板里加/删作者。非空时以它为准并同步写回 `authors.json`；`/hanime 添加\|删除` 也会同步改这一项 |
 | `schedule_time` | `22:00` | 每天几点检查 |
 | `timezone_offset` | `8.0` | 按哪个时区算 22:00 |
 | `proxy` | `http://127.0.0.1:7890` | 必须走代理，留空=直连 |
@@ -152,7 +153,7 @@
 
 - `_selftest.py`：离线单测（解析/模板/存储/schema），用内嵌解释器跑
   `& "<ASTRBOT_DIR>\backend\python\python.exe" _selftest.py`（路径按自己的安装位置替换）
-- `tests/integration_fake_event.py`：假 event / 假 context 跑一遍指令与推送（其中一条会真联网抓 yeepp）
+- `tests/integration_fake_event.py`：假 event / 假 context 跑一遍指令与推送；其中一条会真联网抓取指定作者（示例里写的是 `yeepp`，跑之前先改成你自己名单里的作者），需要能出网的代理
 - `tests/schedule_fire_test.py`：把 `schedule_time` 设成 1 分钟后，实测调度真的会触发（约 2 分钟）
 - `tools/preload_cli.py`：不启动 AstrBot 也能预载入/检查（写同一份数据，不推送）
-- 解析选择器沿用 IwaratownX（`search_engine.py` / `models/video.py`），补了 `span.subtitle-time`。
+- 解析选择器沿用另一个独立项目 IwaratownX 的 `search_engine.py` / `models/video.py`（不在本仓库内），补了 `span.subtitle-time`。
