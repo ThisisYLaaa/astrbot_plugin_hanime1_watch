@@ -1,4 +1,4 @@
-﻿# Hanime1 作者更新提醒（astrbot_plugin_hanime1_watch）
+# Hanime1 作者更新提醒（astrbot_plugin_hanime1_watch）
 
 每天定点检查一批 Hanime1 作者有没有发新作品，有新作品就按你自定义的格式推到指定 QQ 群/私聊。
 **没有 WebUI**，作者名单、通知会话、通知格式全部用 `/hanime` 指令管理。
@@ -151,9 +151,12 @@
 
 ## 8. 开发者
 
-- `_selftest.py`：离线单测（解析/模板/存储/schema），用内嵌解释器跑
-  `& "<ASTRBOT_DIR>\backend\python\python.exe" _selftest.py`（路径按自己的安装位置替换）
-- `tests/integration_fake_event.py`：假 event / 假 context 跑一遍指令与推送；其中一条会真联网抓取指定作者（示例里写的是 `yeepp`，跑之前先改成你自己名单里的作者），需要能出网的代理
-- `tests/schedule_fire_test.py`：把 `schedule_time` 设成 1 分钟后，实测调度真的会触发（约 2 分钟）
+测试与自检脚本都在作者本地保留，**本仓库不含 `_selftest.py` / `tests/`**，clone 下来没有这些文件是正常的：
+
+- `_selftest.py`：离线单测（解析 / 模板 / 存储 / schema），把 `astrbot` 打桩后直接跑解析函数，不联网；
+- `tests/integration_fake_event.py`：假 event / 假 context 跑一遍指令与推送（其中一条要真联网抓指定作者，需代理）；
+- `tests/schedule_fire_test.py`：把 `schedule_time` 设成 1 分钟后，实测调度真的会触发（约 2 分钟）。
+
+想自己复刻这套测试，注意两点：用 AstrBot 的内嵌解释器，路径按自己的安装位置替换；夹具 HTML 用合成页面就行，只要保持站点的选择器结构。
 - `tools/preload_cli.py`：不启动 AstrBot 也能预载入/检查（写同一份数据，不推送）
 - 解析选择器沿用另一个独立项目 IwaratownX 的 `search_engine.py` / `models/video.py`（不在本仓库内），补了 `span.subtitle-time`。
