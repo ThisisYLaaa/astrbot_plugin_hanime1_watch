@@ -43,13 +43,13 @@ def load(name: str) -> str:
 
 def test_search_parse() -> None:
     print("[搜索页解析]")
-    works, has_next = hc.parse_search_page(load("search_page.html"), configured_author="pastaPaprika")
+    works, has_next = hc.parse_search_page(load("search_page.html"), configured_author="sampleAuthor")
     check("条数=3", len(works) == 3, f"got {len(works)}")
     check("有下一页", has_next is True)
     first = works[0]
-    check("作者大小写不敏感匹配", first.author == "PastaPaprika", first.author)
-    check("标题去掉 [作者] 前缀", first.title.startswith("Angels of Delusion"), first.title)
-    check("保留原始标题", first.raw_title.startswith("[PastaPaprika]"), first.raw_title)
+    check("作者大小写不敏感匹配", first.author == "SampleAuthor", first.author)
+    check("标题去掉 [作者] 前缀", first.title.startswith("Sample Work 01"), first.title)
+    check("保留原始标题", first.raw_title.startswith("[SampleAuthor]"), first.raw_title)
     check("时长", first.duration == "07:00", first.duration)
     check("播放量>0", first.views == 386000, str(first.views))
     check("相对时间", first.relative == "5天前", first.relative)
@@ -65,7 +65,7 @@ def test_watch_parse() -> None:
     print("[详情页解析]")
     info = hc.parse_watch_page(load("watch_page.html"))
     check("精确日期", info.get("date") == "2026-11-17", str(info.get("date")))
-    check("标签", "絕區零" in (info.get("tags") or []), str(info.get("tags"))[:80])
+    check("标签", "示例標籤" in (info.get("tags") or []), str(info.get("tags"))[:80])
     check("播放量", info.get("views") == 386000, str(info.get("views")))
 
 
